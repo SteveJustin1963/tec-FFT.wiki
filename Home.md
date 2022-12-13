@@ -74,3 +74,21 @@ Furthermore, the complex conjugates of the electric and magnetic fields are also
 
 Overall, the complex conjugates of the electric and magnetic fields play a crucial role in the study of wave mechanics, and they are an important concept in many areas of physics.
 
+Here is a worked mathematical example of the use of complex conjugates in the study of wave mechanics:
+
+Suppose we have two electromagnetic waves with electric field vectors E1(x,t) = E01 * exp(ik1x - iw1t) and E2(x,t) = E02 * exp(ik2x - iw2t), where E01, E02 are the amplitudes of the waves, k1, k2 are the wavenumbers, and w1, w2 are the angular frequencies.
+
+The complex conjugates of these electric field vectors are E1*(x,t) = E01 * exp(-ik1x + iw1t) and E2*(x,t) = E02 * exp(-ik2x + iw2t), respectively.
+
+We can calculate the total electric field vector of the combined waves by adding the two electric field vectors together:
+
+E(x,t) = E1(x,t) + E2(x,t) = E01 * exp(ik1x - iw1t) + E02 * exp(ik2x - iw2t)
+
+To find the resulting wave pattern, we can use the complex conjugates of the electric field vectors to calculate the amplitudes and phases of the waves at different points in space. For example, at the point x = 0, the total electric field vector is:
+
+E(0,t) = E01 * exp(-iw1t) + E02 * exp(-iw2t)
+
+We can use this expression to calculate the amplitude and phase of the combined waves at the point x = 0, which can be used to predict the resulting wave pattern.
+
+Overall, this example shows how complex conjugates can be used in the study of wave mechanics to calculate the resulting wave pattern of two or more combined waves. This is just one of many applications of complex conjugates in physics.
+
