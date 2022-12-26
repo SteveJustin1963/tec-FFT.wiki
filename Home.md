@@ -376,7 +376,7 @@ Keep in mind that this is just a high-level overview of the steps involved in us
 Here is the equivalent C code for the steps involved in using the plan_dft_1d function to compute a 1-dimensional discrete Fourier transform (DFT) of an input buffer:
 ```
 #include <stdio.h>
-#include <fftw3.h>
+#include <fftw3.h>  ; https://www.fftw.org/
 
 #define N 1024 // Size of the input data
 
