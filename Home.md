@@ -490,3 +490,16 @@ In addition to its applications in number theory, the Riemann zeta function has 
 
 Overall, the Riemann zeta function is an important mathematical function that has a wide range of applications and continues to be studied by researchers in many fields.
 
+### explain the relationship to primes
+
+The Riemann zeta function is closely related to the distribution of prime numbers in mathematics. The prime number theorem, which states that the distribution of prime numbers becomes more uniform as the numbers get larger, can be proven using the Riemann zeta function.
+
+In particular, the Riemann zeta function can be used to express the number of prime numbers less than a given number x, denoted by π(x), as follows:
+
+π(x) = x/ln(x) + O(x^(1-1/ln(x)))
+
+This formula shows that the number of prime numbers less than x is approximately equal to x/ln(x), where ln(x) is the natural logarithm of x. This formula is known as the prime number theorem, and it has important implications for the distribution of prime numbers in mathematics.
+
+The Riemann zeta function is also related to the distribution of prime numbers through the distribution of the nontrivial zeros of the zeta function. The nontrivial zeros of the zeta function are complex numbers that satisfy the equation ζ(s) = 0, and they are closely related to the distribution of prime numbers. In particular, the distribution of the nontrivial zeros of the zeta function has been studied as a way to understand the distribution of prime numbers.
+
+Overall, the Riemann zeta function is an important mathematical function that has a close relationship to the distribution of prime numbers in mathematics. It is used to understand and study the distribution of prime numbers and has a wide range of applications in mathematics and other fields.
