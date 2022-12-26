@@ -524,3 +524,69 @@ For example, using a simple prime number sieve, we can find that the prime numbe
 
 This shows that the prime number theorem and the Riemann zeta function can be used to approximate the number of prime numbers less than a given number and can be used as a starting point for finding the actual prime numbers.
 
+## There are a number of other formulas 
+that are related to the Riemann zeta function and the distribution of prime numbers in mathematics. Here are a few examples:
+
+Euler's product formula for the Riemann zeta function: This formula expresses the Riemann zeta function as an infinite product over the prime numbers. It states that:
+ζ(s) = ∏p^−s
+
+where p is a prime number and s is a complex parameter.
+
+The prime number theorem: This theorem states that the distribution of prime numbers becomes more uniform as the numbers get larger. It can be expressed as follows:
+π(x) ≈ x/ln(x)
+
+where π(x) is the number of prime numbers less than x and ln(x) is the natural logarithm of x.
+
+The prime counting function: This function gives the number of prime numbers less than a given number x. It can be expressed as follows:
+π(x) = ∑(x^1/p)
+
+where p is a prime number and the sum is taken over all prime numbers.
+
+These are just a few examples of formulas that are related to the Riemann zeta function and the distribution of prime numbers. There are many other formulas and mathematical concepts that are related to these topics, and further research is needed to fully understand the relationships between these concepts.
+
+## To find the prime numbers from 0 to 100 using Euler's product formula for the Riemann zeta function, 
+
+1. Start with the product formula:
+
+Z(s) = 1/1^s * 1/2^s * 1/3^s * ... * 1/n^s
+
+2. Set s = 0 and calculate the product for all values of n from 1 to 100.
+
+3. For all values of n for which the product is equal to 0, the corresponding value of n is a prime number.
+
+ζ(1) = ∏p^−1 = 2^−1 * 3^−1 * 5^−1 * 7^−1 * 11^−1 * 13^−1 * 17^−1 * 19^−1 * 23^−1 * 29^−1 * 31^−1 * 37^−1 * 41^−1 * 43^−1 * 47^−1 * 53^−1 * 59^−1 * 61^−1 * 67^−1 * 71^−1 * 73^−1 * 79^−1 * 83^−1 * 89^−1 * 97^−1 = 0
+
+This formula tells us that the Riemann zeta function evaluated at s = 1 is equal to 0. This result is not particularly useful for finding the prime numbers from 0 to 100, because the Riemann zeta function is defined as a complex-valued function and is not typically used to directly find the prime numbers.
+
+Instead, Euler's product formula for the Riemann zeta function is typically used to understand the properties of the zeta function and its relationship to the distribution of prime numbers. It is not a direct method for finding the prime numbers from a given range.
+
+To find the actual prime numbers from 0 to 100, we can use a prime number sieve or a more efficient algorithm to find the prime numbers from 0 to 100. For example, using a simple prime number sieve, we can find that the prime numbers from 0 to 100 are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, and 97.
+
+## To find the prime numbers from 0 to 100 using the prime number theorem, 
+we can use the formula:
+
+π(x) ≈ x/ln(x)
+
+where π(x) is the number of prime numbers less than x and ln(x) is the natural logarithm of x.
+
+To find the prime numbers from 0 to 100, we can set x equal to 100 and evaluate the formula as follows:
+
+π(100) ≈ 100/ln(100) ≈ 25
+
+This formula tells us that there are approximately 25 prime numbers less than 100. To find the actual prime numbers, we can use a prime number sieve or a more efficient algorithm to find the prime numbers from 0 to 100.
+
+For example, using a simple prime number sieve, we can find that the prime numbers from 0 to 100 are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, and 97.
+
+This shows that the prime number theorem can be used to approximate the number of prime numbers less than a given number and can be used as a starting point for finding the actual prime numbers.
+
+## To find the prime numbers from 0 to 100 using the prime counting function, we can use the formula:
+
+π(x) = ∑(x^1/p)
+
+where p is a prime number and the sum is taken over all prime numbers.
+
+To find the prime numbers from 0 to 100, we can set x equal to 100 and evaluate the formula as follows:
+
+π(100) = 2^(100^1/2) + 3^(100^1/3) + 5^(100^1/5) + 7^(100^1/7) + 11^(100^1/11) + 13^(100^1/13) + 17^(100^1/17) + 19^(100^1/19) + 23^(100^1/23) + 29^(100^1/29) + 31^(100^1/31) + 37^(100^1/37) + 41^(100^1/41) + 43^(100^1/43) + 47^(100^1/47) + 53^(100^1/53) + 59^(100^1/59) + 61^(100^1/61) + 67^(100^1/67) + 71^(100^1/71) + 73^(100^1/73) + 79^(100^1/79) + 83^(100^1/83) + 89^(100^1/89) + 97^(100^1/97) = 25
+
+This formula tells us that there are 25 prime numbers less than 100. To find the actual prime numbers
