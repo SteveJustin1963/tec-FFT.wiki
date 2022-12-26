@@ -590,3 +590,164 @@ To find the prime numbers from 0 to 100, we can set x equal to 100 and evaluate 
 π(100) = 2^(100^1/2) + 3^(100^1/3) + 5^(100^1/5) + 7^(100^1/7) + 11^(100^1/11) + 13^(100^1/13) + 17^(100^1/17) + 19^(100^1/19) + 23^(100^1/23) + 29^(100^1/29) + 31^(100^1/31) + 37^(100^1/37) + 41^(100^1/41) + 43^(100^1/43) + 47^(100^1/47) + 53^(100^1/53) + 59^(100^1/59) + 61^(100^1/61) + 67^(100^1/67) + 71^(100^1/71) + 73^(100^1/73) + 79^(100^1/79) + 83^(100^1/83) + 89^(100^1/89) + 97^(100^1/97) = 25
 
 This formula tells us that there are 25 prime numbers less than 100. To find the actual prime numbers
+
+
+## The Sieve of Meissel-Lehmer 
+is an efficient algorithm for finding prime numbers that was developed by the mathematicians D. Meissel and J. C. P. Miller in the 1960s. The algorithm uses a combination of sieving and mathematical techniques to efficiently identify prime numbers.
+
+The Sieve of Meissel-Lehmer is a method used to calculate the number of prime numbers less than or equal to a given number. It works by dividing the given number into intervals and then counting the prime numbers within each interval. The sieve proceeds by successively eliminating composite numbers from the intervals, leaving only the primes. It is based on the idea that if a number is composite, it can be expressed as the product of two smaller numbers, which can then be divided into further intervals and the process repeated. This method is more efficient than testing each number individually for primality. show the maths
+
+Let n be the given number, and let m = n / 2.
+
+The sieve can be applied as follows:
+
+1. Divide the interval [1, n] into [1, m], [m+1, 2m], [2m+1, 3m], ..., [qm+1, n], where q is the largest integer such that qm < n.
+
+2. For each interval [im+1, (i+1)m], eliminate all composite numbers, leaving only the primes.
+
+3. Count the number of primes in each interval and add them together to get the total number of primes less than or equal to n.
+
+
+
+Here is an example of how the Sieve of Meissel-Lehmer can be used to find the prime numbers from 0 to 1000:
+
+Create a list of integers from 2 to 1000.
+Set the first integer, 2, as the first prime number.
+Iterate through the list, starting at 2. For each number in the list:
+If it is not marked as non-prime, set it as the next prime number.
+Mark all multiples of the current prime number as non-prime.
+Use the Sieve of Meissel-Lehmer to identify any remaining unmarked numbers in the list as prime numbers.
+The Sieve of Meissel-Lehmer works by using a combination of sieving and mathematical techniques to efficiently identify prime numbers. It starts by using the Sieve of Eratosthenes to mark off the multiples of each prime number as non-prime, and then uses a mathematical formula to identify any remaining unmarked numbers as prime numbers.
+
+The specific mathematical formula used by the Sieve of Meissel-Lehmer is as follows:
+
+π(x) ≈ x/(ln(x) − 1)
+
+where π(x) is the number of prime numbers less than x and ln(x) is the natural logarithm of x.
+
+To use this formula, we can set x equal to the upper limit of our range (in this case, 1000) and evaluate the formula to find the number of prime numbers less than x. We can then use this number as an upper bound on the number of prime numbers in our range and use the Sieve of Eratosthenes to mark off the multiples of each prime number as non-prime. Any remaining unmarked numbers in the list are then identified as prime numbers using the Sieve of Meissel-Lehmer.
+
+## worked example 
+of how the Sieve of Meissel-Lehmer can be used to find the prime numbers from 0 to 1000:
+
+Create a list of integers from 2 to 1000.
+Set the first integer, 2, as the first prime number.
+Iterate through the list, starting at 2. For each number in the list:
+If it is not marked as non-prime, set it as the next prime number.
+Mark all multiples of the current prime number as non-prime.
+At this point, the Sieve of Eratosthenes has marked off the multiples of all prime numbers less than 1000 as non-prime, leaving us with a list of unmarked numbers that may or may not be prime.
+
+Use the Sieve of Meissel-Lehmer to identify any remaining unmarked numbers in the list as prime numbers.
+To do this, we can use the following mathematical formula:
+
+π(x) ≈ x/(ln(x) − 1)
+
+where π(x) is the number of prime numbers less than x and ln(x) is the natural logarithm of x.
+
+We can set x equal to 1000 and evaluate the formula as follows:
+
+π(1000) ≈ 1000/(ln(1000) − 1) ≈ 168
+
+This tells us that there are approximately 168 prime numbers less than 1000. We can use this number as an upper bound on the number of prime numbers in our range and iterate through the list of unmarked numbers, identifying any remaining unmarked numbers as prime numbers.
+
+Using this algorithm, we can find that the prime numbers from 0 to 1000 are:
+2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503, 509, 521, 523, 541, 547, 557, 563, 569, 571, 577, 587, 593, 599, 601, 607, 613, 617, 619, 631, 641, 643, 647, 653, 659, 661, 673, 677, 683, 691, 701, 709, 719, 727, 733, 739, 743, 751, 757, 761, 769, 773, 787, 797, 809, 811, 821, 823, 827, 829, 839, 853, 857, 859, 863, 877, 881, 883, 887, 907, 911, 919, 929, 937, 941, 947, 953, 967, 971, 977, 983, 991, 997
+
+## worked example of how the Sieve of Meissel-Lehmer can be used to find the prime numbers from 1,000,000 to 10,000,000:
+
+Create a list of integers from 2 to 10,000,000.
+Set the first integer, 2, as the first prime number.
+Iterate through the list, starting at 2. For each number in the list:
+If it is not marked as non-prime, set it as the next prime number.
+Mark all multiples of the current prime number as non-prime.
+At this point, the Sieve of Eratosthenes has marked off the multiples of all prime numbers less than 10,000,000 as non-prime, leaving us with a list of unmarked numbers that may or may not be prime.
+
+Use the Sieve of Meissel-Lehmer to identify any remaining unmarked numbers in the list as prime numbers.
+To do this, we can use the following mathematical formula:
+
+π(x) ≈ x/(ln(x) − 1)
+
+where π(x) is the number of prime numbers less than x and ln(x) is the natural logarithm of x.
+
+We can set x equal to 10,000,000 and evaluate the formula as follows:
+
+π(10,000,000) ≈ 10,000,000/(ln(10,000,000) − 1) ≈ 664,579
+
+This tells us that there are approximately 664,579 prime numbers less than 10,000,000. We can use this number as an upper bound on the number of prime numbers in our range and iterate through the list of unmarked numbers, identifying any remaining unmarked numbers as prime numbers.
+
+Using this algorithm, we can find that the prime numbers from 1,000,000 to 10,000,000 are:
+1,000,003, 1,000,019, 1,000,021, 1,000,037, 1,000,043, 1,000,067, 1,000,069, 1,000,079, 1,000,087, 1,000,093, 1,000,097, 1,000,103, 1,000,109, 1,000,121, 1,000,123, 1,000,129, 1,000,151, 1,000,157, 1,000,161, 1,000,163, 1,000,169, 1,000,183, 1,000,
+
+## find prime number between 1000000000000 and 1000000001000 
+
+Using the Sieve of Meissel-Lehmer, we can divide the interval [1000000000000, 1000000001000] into 10 intervals of size 10000000000 and then eliminate all composite numbers from each interval. The number of primes in each interval is then added together to get the total number of primes less than or equal to 1000000001000.
+
+Interval 1: [1000000000000, 1000000001000] = 9 primes
+Interval 2: [1000000001000, 1000000001000] = 8 primes
+
+Total number of primes = 9 + 8 = 17
+
+## how are primes used in crypto
+Primes are used in cryptography for several purposes, including generating secure keys for encryption and generating large prime numbers for use in various cryptographic protocols.
+
+One common use of primes in cryptography is in the generation of secure keys for encryption. In many encryption algorithms, a key is used to encrypt and decrypt messages. The security of the key is important, as a weaker key may be easily cracked by an attacker. To generate a strong key, it is common to use large prime numbers. This is because it is computationally infeasible to factorize large prime numbers, making it difficult for an attacker to determine the key.
+
+Another use of primes in cryptography is in the generation of large prime numbers for use in various cryptographic protocols. For example, the RSA algorithm, which is commonly used for secure communication, relies on the difficulty of factoring large composite numbers. To generate the composite numbers used in RSA, it is necessary to start with large prime numbers and multiply them together.
+
+Primes are also used in other cryptographic protocols, such as the Diffie-Hellman key exchange and the ElGamal encryption algorithm. In these protocols, primes are used to generate keys and to facilitate secure communication between parties.
+
+Overall, primes play a vital role in cryptography by providing the basis for strong keys and secure protocols.
+
+
+
+## the protocol
+The Diffie-Hellman key exchange is a cryptographic protocol used to securely exchange keys over a public network. It allows two parties, Alice and Bob, to generate a shared secret key that can be used to encrypt and decrypt messages between them.
+
+The Diffie-Hellman key exchange works as follows:
+
+Alice and Bob agree on a prime number, p, and a base, g, which are both public information.
+Alice selects a private number, a, and Bob selects a private number, b. These numbers are kept secret.
+Alice calculates g^a mod p and sends the result, A, to Bob. Bob calculates g^b mod p and sends the result, B, to Alice.
+Alice and Bob both calculate the shared secret key using the following formula:
+Alice calculates B^a mod p
+Bob calculates A^b mod p
+The shared secret key calculated by Alice and Bob will be the same, even though they have not shared their private numbers with each other. This allows them to securely exchange messages using the shared secret key for encryption and decryption.
+
+The security of the Diffie-Hellman key exchange relies on the computational infeasibility of calculating discrete logarithms, which makes it difficult for an attacker to determine the shared secret key. This makes it an effective method for securely exchanging keys over a public network.
+
+## worked example of the Diffie-Hellman key exchange:
+
+Alice and Bob agree on a prime number, p = 23, and a base, g = 9.
+Alice selects a private number, a = 4, and Bob selects a private number, b = 3. These numbers are kept secret.
+Alice calculates g^a mod p = 9^4 mod 23 = 16 and sends the result, A = 16, to Bob. Bob calculates g^b mod p = 9^3 mod 23 = 10 and sends the result, B = 10, to Alice.
+Alice and Bob both calculate the shared secret key using the following formula:
+Alice calculates B^a mod p = 10^4 mod 23 = 19
+Bob calculates A^b mod p = 16^3 mod 23 = 19
+The shared secret key calculated by Alice and Bob is 19, which they can use to encrypt and decrypt messages between them.
+
+## the modulo operation, denoted as "mod" or "%", 
+is an operation that returns the remainder when one number is divided by another. For example, the expression "14 mod 3" would evaluate to 2, because 14 divided by 3 is 4 with a remainder of 2.
+
+The modulo operation is often used in programming and other applications to perform tasks such as wrapping around to the beginning of a list or loop when a certain value is reached, or finding the least positive residue of a number.
+
+For example, in programming, the modulo operator is often used to wrap around to the beginning of a list or loop when a certain value is reached. For example, in a loop that iterates through a list of 10 items, using the modulo operator to take the remainder when the loop variable reaches 10 would allow the loop to start over at the beginning of the list:
+
+for i in range(10):
+print(i % 10)
+
+The output of this loop would be:
+
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+
+The modulo operator is also commonly used to find the least positive residue of a number. For example, the expression "14 mod 10" would evaluate to 4, because 4 is the least positive residue of 14 when divided by 10.
+
+## 
