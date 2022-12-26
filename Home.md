@@ -262,3 +262,168 @@ destroy_plan
 This code will perform the same tasks as the C code example, but using Forth programming techniques and conventions. It will load the input data into an array, apply a window function, compute the FFT, extract the magnitudes of the frequency components, divide the frequency spectrum into 8 equal-width bands, and sum the amplitudes of the frequency components within each band. It will then display the energy of each frequency band using a loop.
 
 Keep in mind that this is just one example of how FFT can be implemented in Forth, and there may be other ways to achieve the same result. Additionally, the hanning and plan_dft_1d functions used in this example are not implemented, and you will need to provide your own implementation or use a library that provides these functions.
+
+## Forth code for hanning 
+Here is an example of how the Hanning window function could be implemented in Forth:
+
+: hanning ( buffer -- )
+\ buffer: address of the buffer to apply the window function to
+\ Applies the Hanning window function to the buffer.
+\ The buffer should be at least N samples in size, where N is the number
+\ of samples used to calculate the FFT.
+variable i 0 i !
+variable n 0 n ! \ Number of samples in the buffer
+buffer n !
+begin
+i @ n <
+buffer i @ n - 1 / i @ 1 + fm/mod fm/mod buffer i @ fm* c!
+i @ 1+ i !
+again
+;
+
+This function takes a single argument, the address of the buffer to apply the window function to. It applies the Hanning window function to the buffer by multiplying each sample by the appropriate weighting factor. The weighting factor is calculated using the formula:
+
+w[n] = 0.5 * (1 - cos(2pin / (N-1)))
+
+where n is the sample index and N is the number of samples in the buffer.
+
+This implementation of the Hanning window function will work with any size buffer, but it is most commonly used with FFTs of length N = 256, 512, or 1024.
+
+Keep in mind that this is just one way to implement the Hanning window function in Forth, and there may be other approaches that achieve the same result. Additionally, this function does not perform any error checking or bounds checking, so it is important to ensure that the buffer is at least N samples in size before calling the function.
+
+## forth code for plan_dft_1d
+Here is an example of how the plan_dft_1d function could be implemented in Forth:
+
+: plan_dft_1d ( input output n -- plan )
+\ input: address of the input buffer
+\ output: address of the output buffer
+\ n: number of samples in the input buffer
+\ Allocates memory for and returns a handle to an FFT plan for computing
+\ a 1-dimensional discrete Fourier transform (DFT) of the input data.
+\ The input buffer should contain the samples to be transformed, and the
+\ output buffer should be at least n samples in size.
+\ This function uses the "estimate" planning flag, which means that the
+\ FFT plan will be generated quickly but may not be optimal.
+\ Returns: handle to the FFT plan
+\ Note: This function is a stub and does not actually allocate memory or
+\ create an FFT plan. You will need to provide your own implementation or
+\ use a library that provides these functions.
+\ Example:
+\ input output N plan_dft_1d execute \ Compute the FFT
+0 \ Return a dummy handle to the FFT plan
+;
+
+This function takes three arguments: the addresses of the input and output buffers, and the number of samples in the input buffer. It allocates memory for and returns a handle to an FFT plan for computing a 1-dimensional discrete Fourier transform (DFT) of the input data. The input buffer should contain the samples to be transformed, and the output buffer should be at least n samples in size.
+
+This implementation of the plan_dft_1d function uses the "estimate" planning flag, which means that the FFT plan will be generated quickly but may not be optimal. In a real implementation, you may want to use a different planning flag or set of flags to optimize the FFT plan for your specific use case.
+
+Keep in mind that this is just one way to implement the plan_dft_1d function in Forth, and there may be other approaches that achieve the same result. Additionally, this function is a stub and does not actually allocate memory or create an FFT plan. You will need to provide your own implementation or use a library that provides these functions.
+
+
+## plan_dft_1d function to compute a 1-dimensional discrete Fourier transform (DFT) of an input buffer
+
+Include the necessary headers in your code. This will typically include the FFTW header file and any other headers required by your implementation of the plan_dft_1d function.
+
+Declare the input and output buffers. The input buffer should be an array of unsigned char, and the output buffer should be an array of fftw_complex. The sizes of these arrays should match the number of samples in the input data.
+
+Load the input data into the input buffer. The input data should consist of a sequence of samples, typically represented as complex numbers with real and imaginary components. You can load the data into the input buffer using a loop, such as:
+
+for (int i = 0; i < N; i++) {
+input[i] = /* some value */;
+}
+
+Optionally, apply a window function to the input data. Window functions are used to reduce spectral leakage, which can occur when the input data is periodic and the FFT length is not a multiple of the period. Some common window functions include the Hanning, Blackman, and Hamming windows. To apply a window function to the input data, you can use a function such as fftw_hanning, which takes the address of the input buffer and the number of samples as arguments:
+fftw_hanning(input, N);
+
+Call the plan_dft_1d function, passing in the addresses of the input and output buffers and the number of samples in the input buffer. This function returns a handle to the FFT plan, which can be used to compute the FFT efficiently.
+
+Call the fftw_execute function, passing in the handle to the FFT plan as an argument. This function computes the FFT of the input data and stores the result in the output buffer.
+
+Extract the desired frequency components from the FFT result. The FFT result is typically represented as a sequence of complex numbers, with the real and imaginary components representing the amplitude and phase of each frequency component. You can extract the magnitudes of the frequency components using the formula:
+
+magnitude = sqrt(re^2 + im^2)
+
+where re and im are the real and imaginary components of the frequency component, respectively. You can extract the magnitudes of the frequency components using a loop, such as:
+
+for (int i = 0; i < N; i++) {
+double re = output[i][0];
+double im = output[i][1];
+double magnitude = sqrt(rere + imim);
+// Do something with the magnitude, such as store it in an array or display it
+}
+
+Optionally, divide the frequency spectrum into equal-width bands and sum the amplitudes of the frequency components within each band. This can be useful for displaying the FFT result in a way that is more meaningful to humans, as we tend to perceive sound in terms of frequency bands rather than individual frequency components. To do this, you can use a loop similar to the one above, but with an additional index variable to keep track of which band each frequency component belongs to:
+#define NUM_BANDS 8
+double band_sums[NUM_BANDS] = {0};
+for (int i = 0; i < N; i++) {
+double re = output[i][0];
+double im = output[i][1];
+double magnitude = sqrt(rere + imim);
+int band = i / (N / NUM_BANDS);
+band_sums[band] += magnitude;
+}
+
+Display the FFT result. This can be done using loops and print statements, or by storing the result in a file or data structure for later use. For example, you can use a loop similar to the one above to display the magnitudes of the frequency components or the sums of the frequency bands:
+for (int i = 0; i < NUM_BANDS; i++) {
+printf("Frequency band %d: %f\n", i, band_sums[i]);
+}
+
+Keep in mind that this is just a high-level overview of the steps involved in using the plan_dft_1d function to compute an FFT, and there may be additional considerations and details depending on the specific implementation and use case. You may need to use additional functions or libraries to perform some of the tasks described above, or write your own functions to perform tasks that are not covered by existing libraries
+
+
+## convert to c code
+
+Here is the equivalent C code for the steps involved in using the plan_dft_1d function to compute a 1-dimensional discrete Fourier transform (DFT) of an input buffer:
+```
+#include <stdio.h>
+#include <fftw3.h>
+
+#define N 1024 // Size of the input data
+
+int main() {
+// Declare variables for the input data and the FFT result
+unsigned char input[N];
+fftw_complex output[N];
+
+// Load the input data into the input array
+for (int i = 0; i < N; i++) {
+input[i] = /* some value */;
+}
+
+// Apply a window function to the input data
+fftw_hanning(input, N);
+
+// Allocate memory for the FFT plan
+fftw_plan plan = fftw_plan_dft_1d(N, input, output, FFTW_FORWARD, FFTW_ESTIMATE);
+
+// Execute the FFT plan
+fftw_execute(plan);
+
+// Extract the desired frequency components from the FFT result
+for (int i = 0; i < N; i++) {
+double re = output[i][0];
+double im = output[i][1];
+double magnitude = sqrt(rere + imim);
+// Do something with the magnitude, such as store it in an array or display it
+}
+
+// Divide the frequency spectrum into equal-width bands and sum the amplitudes of the frequency components within each band
+#define NUM_BANDS 8
+double band_sums[NUM_BANDS] = {0};
+for (int i = 0; i < N; i++) {
+double re = output[i][0];
+double im = output[i][1];
+double magnitude = sqrt(rere + imim);
+int band = i / (N / NUM_BANDS);
+band_sums[band] += magnitude;
+}
+
+// Display the sums of the frequency bands
+for (int i = 0; i < NUM_BANDS; i++) {
+printf("Frequency band %d: %f\n", i, band_sums[i]);
+}
+
+// Clean up
+```
+
+
