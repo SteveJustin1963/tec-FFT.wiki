@@ -503,3 +503,24 @@ This formula shows that the number of prime numbers less than x is approximately
 The Riemann zeta function is also related to the distribution of prime numbers through the distribution of the nontrivial zeros of the zeta function. The nontrivial zeros of the zeta function are complex numbers that satisfy the equation ζ(s) = 0, and they are closely related to the distribution of prime numbers. In particular, the distribution of the nontrivial zeros of the zeta function has been studied as a way to understand the distribution of prime numbers.
 
 Overall, the Riemann zeta function is an important mathematical function that has a close relationship to the distribution of prime numbers in mathematics. It is used to understand and study the distribution of prime numbers and has a wide range of applications in mathematics and other fields.
+
+## there is a relationship between the Riemann zeta function and the prime numbers. 
+
+The Riemann zeta function is related to the distribution of prime numbers, as it is used to determine the distribution of the prime counting function. This means that the zeroes of the Riemann zeta function can be used to calculate the prime numbers.
+
+so to find the prime numbers from 0 to 100 using the prime number theorem and the Riemann zeta function, we can use the formula:
+
+π(x) = x/ln(x) + O(x^(1-1/ln(x)))
+
+where π(x) is the number of prime numbers less than x and ln(x) is the natural logarithm of x.
+
+To find the prime numbers from 0 to 100, we can set x equal to 100 and evaluate the formula as follows:
+
+π(100) = 100/ln(100) + O(100^(1-1/ln(100))) = 100/ln(100) + O(100^(1-1/4.605)) ≈ 25
+
+This formula tells us that there are approximately 25 prime numbers less than 100. To find the actual prime numbers, we can use a prime number sieve or a more efficient algorithm to find the prime numbers from 0 to 100.
+
+For example, using a simple prime number sieve, we can find that the prime numbers from 0 to 100 are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, and 97.
+
+This shows that the prime number theorem and the Riemann zeta function can be used to approximate the number of prime numbers less than a given number and can be used as a starting point for finding the actual prime numbers.
+
