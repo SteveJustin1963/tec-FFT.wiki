@@ -20,8 +20,14 @@ Another significance of the complex conjugate is that it can be used to find the
 
 In addition to these applications, the concept of a complex conjugate is also important in many areas of mathematics and physics, such as in the study of complex functions, Fourier series, and wave mechanics.
 
-## In mathematics, a Fourier series is 
-an infinite series of sinusoidal functions that can be used to represent a periodic function. The coefficients of the sinusoidal functions in a Fourier series are complex numbers, and the complex conjugates of these coefficients play a crucial role in the convergence and properties of the Fourier series.
+------
+
+## Fourier series 
+The Fourier series is a mathematical tool that allows for the representation of periodic functions as a sum of sinusoidal functions. It was developed by Jean-Baptiste Joseph Fourier, a French mathematician and physicist, in the early 19th century. In its general form, the Fourier series of a function f(x) is given by the equation:
+
+f(x) = a0 + ∑(an * cos(nπx/L) + bn * sin(nπx/L))
+
+where a0 is the average value of the function, an and bn are the Fourier coefficients, L is the period of the function, and n is an integer ranging from 1 to infinity. The Fourier series can be used to decompose a periodic function into its individual sinusoidal components, which can then be analyzed and manipulated separately. This technique is widely utilized in fields such as electrical engineering, signal processing, and image processing. The Fourier series is particularly useful for analyzing functions that have a periodic nature, as it allows for the identification and manipulation of the individual sinusoidal components that make up the function.
 
 To understand the relationship between complex conjugates and Fourier series, let's consider a periodic function f(x) that has period T. We can represent this function as a Fourier series of the form:
 
