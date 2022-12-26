@@ -20,7 +20,8 @@ Another significance of the complex conjugate is that it can be used to find the
 
 In addition to these applications, the concept of a complex conjugate is also important in many areas of mathematics and physics, such as in the study of complex functions, Fourier series, and wave mechanics.
 
-In mathematics, a Fourier series is an infinite series of sinusoidal functions that can be used to represent a periodic function. The coefficients of the sinusoidal functions in a Fourier series are complex numbers, and the complex conjugates of these coefficients play a crucial role in the convergence and properties of the Fourier series.
+## In mathematics, a Fourier series is 
+an infinite series of sinusoidal functions that can be used to represent a periodic function. The coefficients of the sinusoidal functions in a Fourier series are complex numbers, and the complex conjugates of these coefficients play a crucial role in the convergence and properties of the Fourier series.
 
 To understand the relationship between complex conjugates and Fourier series, let's consider a periodic function f(x) that has period T. We can represent this function as a Fourier series of the form:
 
