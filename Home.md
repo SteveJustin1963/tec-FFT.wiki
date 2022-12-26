@@ -107,3 +107,83 @@ We can use this expression to calculate the amplitude and phase of the combined 
 
 Overall, this example shows how complex conjugates can be used in the study of wave mechanics to calculate the resulting wave pattern of two or more combined waves. This is just one of many applications of complex conjugates in physics.
 
+
+=================
+
+## calculate fft on 8bit wide data and display into 8 frequency bands
+
+To calculate the FFT of 8-bit wide data and display the result in 8 frequency bands, you will need to perform the following steps:
+
+Load the input data into an array or buffer. The input data should be 8 bits wide and have a length of at least 8 samples.
+
+Apply a window function to the input data to reduce spectral leakage and improve the resolution of the FFT. Common window functions include the Hanning window and the Blackman window.
+
+Compute the FFT of the input data using a library or algorithm such as the Fast Fourier Transform (FFT). The FFT will produce a complex-valued result, where each element represents a frequency component of the input signal.
+
+Extract the magnitude of each frequency component by taking the square root of the sum of the squares of the real and imaginary parts. This will give you the amplitude of each frequency component.
+
+Divide the frequency spectrum into 8 equal-width bands and sum the amplitudes of the frequency components within each band. This will give you the total energy of each frequency band.
+
+Display the energy of each frequency band using a visualization method such as a bar chart or spectrogram.
+
+Here is an example of how this process could be implemented in C:
+```
+#include <stdio.h>
+#include <fftw3.h>
+
+#define N 8 // Number of input samples
+#define BANDS 8 // Number of frequency bands
+
+int main() {
+// Declare variables for the input data and the FFT result
+uint8_t input[N];
+fftw_complex output[N];
+
+// Load the input data into the input array
+for (int i = 0; i < N; i++) {
+input[i] = /* some value */;
+}
+
+// Apply a window function to the input data
+fftw_hanning(input, N);
+
+// Allocate memory for the FFT plan
+fftw_plan plan = fftw_plan_dft_1d(N, input, output, FFTW_FORWARD, FFTW_ESTIMATE);
+
+// Execute the FFT plan
+fftw_execute(plan);
+
+// Compute the magnitudes of the frequency components
+double magnitudes[N];
+for (int i = 0; i < N; i++) {
+double re = output[i][0];
+double im = output[i][1];
+magnitudes[i] = sqrt(rere + imim);
+}
+
+// Divide the frequency spectrum into BANDS equal-width bands and sum the
+// amplitudes of the frequency components within each band
+double energy[BANDS];
+double band_width = (double)N / BANDS;
+for (int i = 0; i < BANDS; i++) {
+energy[i] = 0;
+for (int j = 0; j < band_width; j++) {
+energy[i] += magnitudes[i * band_width + j];
+}
+}
+
+// Display the energy of each frequency band
+for (int i = 0; i < BANDS; i++) {
+printf("Frequency band %d: %f\n", i, energy[i]);
+}
+
+// Clean up
+fftw_destroy_plan(plan);
+
+return 0;
+}
+```
+
+This code will perform FFT on 8-bit wide data with 8 samples, apply a window function, compute the FFT, extract the magnitudes of the frequency components, divide the frequency spectrum into 8 equal-width bands, and sum the amplitudes of the frequency components within each band. It will then display the energy of each frequency band using a loop.
+
+Keep in mind that this is just one example of how FFT can be implemented in C, and there may be other ways to achieve the same result. Additionally, this code makes use of the FFTW library, which provides functions for computing the FFT and applying window functions. You may need to modify the code if you are using a different library or algorithm to compute the FFT.
