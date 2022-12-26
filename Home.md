@@ -1,9 +1,16 @@
 Welcome to the tec-FFT wiki!
 
+## example of completed works in this area
+The Spectrum Analyzer by FFT is a system developed by a student at the Federal University of Rio de Janeiro in Brazil as part of their graduation requirements in Electronic Engineering. The system uses a Z80 microprocessor to calculate the Fast Fourier Transform (FFT) and display the results on an oscilloscope. The hardware was built using breadboards and printed circuit boards, while the firmware (embedded software) was written in Z80 Assembly language using a Sinclair ZX-Spectrum microcomputer. The system also has the ability to save analyzed waves and FFT results for later display on the oscilloscope. The student developed the mathematics routines for the FFT in Z80 Assembly language for increased precision compared to implementing the algorithms in Basic language. The code was compiled using a translate table without the use of a compiler.
 
-A complex number is a number that can be expressed in the form a + bi, where a and b are real numbers and i is the imaginary unit, which satisfies the equation i^2 = -1. The imaginary part of a complex number is the part of the number that involves the imaginary unit, i. So if a complex number is expressed as a + bi, the imaginary part is bi.
 
-The complex conjugate of a complex number is another complex number that can be obtained by changing the sign of the imaginary part of the original number. For example, the complex conjugate of the complex number a + bi is a - bi.
+
+
+## A complex number 
+is a number that can be expressed in the form a + bi, where a and b are real numbers and i is the imaginary unit, which satisfies the equation i^2 = -1. The imaginary part of a complex number is the part of the number that involves the imaginary unit, i. So if a complex number is expressed as a + bi, the imaginary part is bi.
+
+## The complex conjugate 
+of a complex number is another complex number that can be obtained by changing the sign of the imaginary part of the original number. For example, the complex conjugate of the complex number a + bi is a - bi.
 
 The concept of a complex conjugate is important because it can be used to simplify certain mathematical operations involving complex numbers. For example, the product of a complex number and its complex conjugate is always a real number. This property is often used in calculations involving complex numbers.
 
