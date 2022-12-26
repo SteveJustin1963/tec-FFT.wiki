@@ -187,3 +187,78 @@ return 0;
 This code will perform FFT on 8-bit wide data with 8 samples, apply a window function, compute the FFT, extract the magnitudes of the frequency components, divide the frequency spectrum into 8 equal-width bands, and sum the amplitudes of the frequency components within each band. It will then display the energy of each frequency band using a loop.
 
 Keep in mind that this is just one example of how FFT can be implemented in C, and there may be other ways to achieve the same result. Additionally, this code makes use of the FFTW library, which provides functions for computing the FFT and applying window functions. You may need to modify the code if you are using a different library or algorithm to compute the FFT.
+
+
+## convert to forth code
+Here is an example of how the C code for calculating the FFT of 8-bit wide data and displaying the result in 8 frequency bands could be translated to Forth:
+```
+\ Constants
+: N 8 \ Number of input samples
+: BANDS 8 \ Number of frequency bands
+
+\ Data section
+variable input N cells allot
+variable output N cells allot
+variable magnitudes N cells allot
+variable energy BANDS cells allot
+
+\ Code section
+: main
+\ Load the input data into the input array
+variable i 0 i !
+begin
+i @ N <
+input i @ /* some value */ c!
+i @ 1+ i !
+again
+
+\ Apply a window function to the input data
+input N hanning
+
+\ Allocate memory for the FFT plan
+input output N plan_dft_1d
+
+\ Execute the FFT plan
+execute
+
+\ Compute the magnitudes of the frequency components
+variable i 0 i !
+begin
+i @ N <
+output i @ re ! output i+1 @ im !
+re im * im re * + sqrt magnitudes i @ !
+i @ 2+ i !
+again
+
+\ Divide the frequency spectrum into BANDS equal-width bands and sum the
+\ amplitudes of the frequency components within each band
+variable i 0 i !
+variable band_width N BANDS /
+begin
+i @ BANDS <
+energy i @ 0 !
+variable j 0 j !
+
+begin
+j @ band_width <
+magnitudes i @ band_width * j @ + energy i @ + energy i @ !
+j @ 1+ j !
+again
+i @ 1+ i !
+again
+
+\ Display the energy of each frequency band
+variable i 0 i !
+begin
+i @ BANDS <
+." Frequency band " i @ . ": " energy i @ .
+i @ 1+ i !
+again
+
+\ Clean up
+destroy_plan
+;
+```
+This code will perform the same tasks as the C code example, but using Forth programming techniques and conventions. It will load the input data into an array, apply a window function, compute the FFT, extract the magnitudes of the frequency components, divide the frequency spectrum into 8 equal-width bands, and sum the amplitudes of the frequency components within each band. It will then display the energy of each frequency band using a loop.
+
+Keep in mind that this is just one example of how FFT can be implemented in Forth, and there may be other ways to achieve the same result. Additionally, the hanning and plan_dft_1d functions used in this example are not implemented, and you will need to provide your own implementation or use a library that provides these functions.
