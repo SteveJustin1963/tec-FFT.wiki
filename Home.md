@@ -189,6 +189,9 @@ This code will perform FFT on 8-bit wide data with 8 samples, apply a window fun
 Keep in mind that this is just one example of how FFT can be implemented in C, and there may be other ways to achieve the same result. Additionally, this code makes use of the FFTW library, which provides functions for computing the FFT and applying window functions. You may need to modify the code if you are using a different library or algorithm to compute the FFT.
 
 
+
+
+
 ## convert to forth code
 Here is an example of how the C code for calculating the FFT of 8-bit wide data and displaying the result in 8 frequency bands could be translated to Forth:
 ```
@@ -263,6 +266,9 @@ This code will perform the same tasks as the C code example, but using Forth pro
 
 Keep in mind that this is just one example of how FFT can be implemented in Forth, and there may be other ways to achieve the same result. Additionally, the hanning and plan_dft_1d functions used in this example are not implemented, and you will need to provide your own implementation or use a library that provides these functions.
 
+
+
+
 ## Forth code for hanning 
 Here is an example of how the Hanning window function could be implemented in Forth:
 
@@ -318,6 +324,7 @@ This function takes three arguments: the addresses of the input and output buffe
 This implementation of the plan_dft_1d function uses the "estimate" planning flag, which means that the FFT plan will be generated quickly but may not be optimal. In a real implementation, you may want to use a different planning flag or set of flags to optimize the FFT plan for your specific use case.
 
 Keep in mind that this is just one way to implement the plan_dft_1d function in Forth, and there may be other approaches that achieve the same result. Additionally, this function is a stub and does not actually allocate memory or create an FFT plan. You will need to provide your own implementation or use a library that provides these functions.
+
 
 
 ## plan_dft_1d function to compute a 1-dimensional discrete Fourier transform (DFT) of an input buffer
@@ -428,6 +435,8 @@ printf("Frequency band %d: %f\n", i, band_sums[i]);
 
 
 >>>>>>>>>>>>>>>>
+
+
 ## What is the relationship between the uncertainty principle and Fourier transforms?
 
 The Heisenberg Uncertainty Principle is a theorem about Fourier transforms, once we grant a certain model of quantum mechanics. That is, there is an unavoidable mathematical mechanism that yields an inequality, which has an interpretation in physics
@@ -447,7 +456,7 @@ The Riemann zeta function is a complex-valued function that is defined for all c
 
 There is no direct relationship between the FFT and the Riemann zeta function. The FFT is a mathematical tool that is used to analyze the frequency content of a signal or sequence, while the Riemann zeta function is a mathematical function that is studied in number theory and is related to the distribution of prime numbers.
 
-## The Fourier transform of the Riemann zeta function is given by:
+## BUT The Fourier transform of the Riemann zeta function is given by:
 ```
 F[ζ(s)](k) = ∫0∞ζ(s)e−iksdx = Γ(s)ζ(s+1)k^−s−1
 ```
