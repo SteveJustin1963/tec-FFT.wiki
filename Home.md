@@ -1079,6 +1079,7 @@ The modulo operator is also commonly used to find the least positive residue of 
 - https://www.fftw.org/
 - http://www.dspguide.com/ch12/3.htm
 - https://towardsdatascience.com/fast-fourier-transform-937926e591cb
+- https://github.com/mborgerding/kissfft
 
 
 
