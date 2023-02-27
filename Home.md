@@ -1050,8 +1050,8 @@ For example, in programming, the modulo operator is often used to wrap around to
 for i in range(10):
 print(i % 10)
 ```
-The output of this loop would be:
 ```
+The output of this loop would be:
 0
 1
 2
