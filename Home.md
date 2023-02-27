@@ -168,7 +168,152 @@ To compute the twiddle factors used in the butterfly operation, we use the round
 
 In the example usage code, we compute the DFT of a 4-point sequence {1, 2, 3, 4} and print the output sequence as integers. Note that the output sequence will also be interleaved and of length 2*n.
 
+## convert to Microsoft BASIC (e.g., QBASIC or Visual Basic) does not have built-in support for complex numbers or array slicing, so the code needs to be modified to work around these limitations. Here's one possible conversion:
+```
+DEFDBL A-Z
+DECLARE SUB fft (n%, x$(), y$())
+DIM SHARED twiddle_re(16383), twiddle_im(16383)
 
+' Compute the FFT of the input sequence x of length n
+SUB fft (n%, x$(), y$())
+    IF n% = 1 THEN
+        y$(0) = x$(0)
+    ELSE
+        ' Divide the input sequence into even and odd sub-sequences
+        DIM xe$(n% \ 2), xo$(n% \ 2)
+        FOR i% = 0 TO n% \ 2 - 1
+            xe$(i%) = x$(2 * i%)
+            xo$(i%) = x$(2 * i% + 1)
+        NEXT
+        
+        ' Recursively compute the DFTs of the sub-sequences
+        DIM ye$(n% \ 2), yo$(n% \ 2)
+        fft n% \ 2, xe$(), ye$()
+        fft n% \ 2, xo$(), yo$()
+        
+        ' Combine the DFTs of the sub-sequences using a butterfly operation
+        FOR k% = 0 TO n% - 1
+            IF k% < 16384 THEN ' precompute twiddle factors for speed
+                twiddle_re(k%) = INT(COS(-2 * PI * k% / n%) * 32768 + 0.5)
+                twiddle_im(k%) = INT(SIN(-2 * PI * k% / n%) * 32768 + 0.5)
+            END IF
+            ye_k% = VAL(ye$(k% MOD (n% \ 2)))
+            yo_k% = VAL(yo$(k% MOD (n% \ 2)))
+            y$(2 * k%) = STR$(ye_k% + (twiddle_re(k%) * yo_k% - twiddle_im(k%) * VAL(y$(2 * k% + 1))) \ 32768)
+            y$(2 * k% + 1) = STR$(yo_k% + (twiddle_re(k%) * VAL(y$(2 * k% + 1)) + twiddle_im(k%) * ye_k%) \ 32768)
+        NEXT
+    END IF
+END SUB
+
+' Example usage: compute the FFT of a 4-point sequence of integers
+DIM x$(3), y$(7)
+x$(0) = "1": x$(1) = "2": x$(2) = "3": x$(3) = "4"
+fft 4, x$(), y$()
+
+' Print the output sequence as integers
+FOR i% = 0 TO 7
+    PRINT VAL(y$(i%))
+NEXT
+```
+Microsoft BASIC (e.g., QBASIC or Visual Basic) does not have built-in support for complex numbers or array slicing, so the code needs to be modified to work around these limitations. Here's one possible conversion:
+
+scss
+Copy code
+DEFDBL A-Z
+DECLARE SUB fft (n%, x$(), y$())
+DIM SHARED twiddle_re(16383), twiddle_im(16383)
+
+' Compute the FFT of the input sequence x of length n
+SUB fft (n%, x$(), y$())
+    IF n% = 1 THEN
+        y$(0) = x$(0)
+    ELSE
+        ' Divide the input sequence into even and odd sub-sequences
+        DIM xe$(n% \ 2), xo$(n% \ 2)
+        FOR i% = 0 TO n% \ 2 - 1
+            xe$(i%) = x$(2 * i%)
+            xo$(i%) = x$(2 * i% + 1)
+        NEXT
+        
+        ' Recursively compute the DFTs of the sub-sequences
+        DIM ye$(n% \ 2), yo$(n% \ 2)
+        fft n% \ 2, xe$(), ye$()
+        fft n% \ 2, xo$(), yo$()
+        
+        ' Combine the DFTs of the sub-sequences using a butterfly operation
+        FOR k% = 0 TO n% - 1
+            IF k% < 16384 THEN ' precompute twiddle factors for speed
+                twiddle_re(k%) = INT(COS(-2 * PI * k% / n%) * 32768 + 0.5)
+                twiddle_im(k%) = INT(SIN(-2 * PI * k% / n%) * 32768 + 0.5)
+            END IF
+            ye_k% = VAL(ye$(k% MOD (n% \ 2)))
+            yo_k% = VAL(yo$(k% MOD (n% \ 2)))
+            y$(2 * k%) = STR$(ye_k% + (twiddle_re(k%) * yo_k% - twiddle_im(k%) * VAL(y$(2 * k% + 1))) \ 32768)
+            y$(2 * k% + 1) = STR$(yo_k% + (twiddle_re(k%) * VAL(y$(2 * k% + 1)) + twiddle_im(k%) * ye_k%) \ 32768)
+        NEXT
+    END IF
+END SUB
+
+' Example usage: compute the FFT of a 4-point sequence of integers
+DIM x$(3), y$(7)
+x$(0) = "1": x$(1) = "2": x$(2) = "3": x$(3) = "4"
+fft 4, x$(), y$()
+
+' Print the output sequence as integers
+FOR i% = 0 TO 7
+    PRINT VAL(y$(i%))
+NEXT
+Here are the main changes:
+
+#include <stdio.h> and #include <stdlib.h> are removed since they are not needed in Microsoft BASIC.
+#include <math.h> is replaced with DEFDBL A-Z which declares all variables as double-precision floating point. This is necessary because Microsoft BASIC does not have a built-in data type for complex numbers.
+The int data type is replaced with INTEGER, and the long long data type is replaced with a combination of INTEGER and DOUBLE.
+Arrays are represented as strings instead of pointers, and array slicing is simulated using the MOD operator and the VAL function
+
+## another conversion to ms basic
+//convert to MS Basic
+```
+10 REM Compute the FFT of the input sequence x of length n 
+20 DEF FNtwiddle(k, n) = COS(-2*PI*k/n)*2^15 
+30 DEF FNtwiddle2(k, n) = SIN(-2*PI*k/n)*2^15 
+40 DEF FNFFT(n, x()) 
+50 IF n = 1 THEN 
+60    y(0) = x(0) 
+70 ELSE 
+80    DIM xe(n/2), xo(n/2) 
+90    FOR i = 0 TO n/2 
+100        xe(i) = x(2*i) 
+110        xo(i) = x(2*i+1) 
+120    NEXT i 
+130    DIM ye(n/2), yo(n/2) 
+140    CALL FNFFT(n/2, xe()) 
+150    CALL FNFFT(n/2, xo()) 
+160    FOR k = 0 TO n 
+170        twiddle_re = FNtwiddle(k, n) 
+180        twiddle_im = FNtwiddle2(k, n) 
+190        ye_k = ye(k MOD (n/2)) 
+200        yo_k = yo(k MOD (n/2)) 
+210        y(2*k) = ye_k + (twiddle_re*yo_k - twiddle_im*y(2*k+1))/2^15 
+220        y(2*k+1) = yo_k + (twiddle_re*y(2*k+1) + twiddle_im*ye_k)/2^15 
+230    NEXT k 
+240 END IF 
+250 RETURN 
+260 END DEF 
+270 
+280 REM Example usage: compute the FFT of a 4-point sequence of integers 
+290 DIM x(3) 
+300 x(0) = 1 
+310 x(1) = 2 
+320 x(2) = 3 
+330 x(3) = 4 
+340 DIM y(7) 
+350 CALL FNFFT(4, x()) 
+360 
+370 REM Print the output sequence as integers 
+380 FOR i = 0 TO 7 
+390    PRINT y(i) 
+400 NEXT i
+```
 
 ## A complex number 
 is a number that can be expressed in the form a + bi, where a and b are real numbers and i is the imaginary unit, which satisfies the equation i^2 = -1. The imaginary part of a complex number is the part of the number that involves the imaginary unit, i. So if a complex number is expressed as a + bi, the imaginary part is bi.
