@@ -168,7 +168,8 @@ To compute the twiddle factors used in the butterfly operation, we use the round
 
 In the example usage code, we compute the DFT of a 4-point sequence {1, 2, 3, 4} and print the output sequence as integers. Note that the output sequence will also be interleaved and of length 2*n.
 
-## convert to Microsoft BASIC (e.g., QBASIC or Visual Basic) does not have built-in support for complex numbers or array slicing, so the code needs to be modified to work around these limitations. Here's one possible conversion:
+## convert to Microsoft BASIC 
+does not have built-in support for complex numbers or array slicing, so the code needs to be modified to work around these limitations. Here's one possible conversion:
 
 ```
 DEFDBL A-Z
