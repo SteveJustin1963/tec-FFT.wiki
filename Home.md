@@ -654,16 +654,19 @@ Include the necessary headers in your code. This will typically include the FFTW
 Declare the input and output buffers. The input buffer should be an array of unsigned char, and the output buffer should be an array of fftw_complex. The sizes of these arrays should match the number of samples in the input data.
 
 Load the input data into the input buffer. The input data should consist of a sequence of samples, typically represented as complex numbers with real and imaginary components. You can load the data into the input buffer using a loop, such as:
-``
+```
 for (int i = 0; i < N; i++) 
 {
 input[i] = /* some value */;
 }
 ```
+
 Optionally, apply a window function to the input data. Window functions are used to reduce spectral leakage, which can occur when the input data is periodic and the FFT length is not a multiple of the period. Some common window functions include the Hanning, Blackman, and Hamming windows. To apply a window function to the input data, you can use a function such as fftw_hanning, which takes the address of the input buffer and the number of samples as arguments:
+
 ```
 fftw_hanning(input, N);
 ```
+
 Call the plan_dft_1d function, passing in the addresses of the input and output buffers and the number of samples in the input buffer. This function returns a handle to the FFT plan, which can be used to compute the FFT efficiently.
 
 Call the fftw_execute function, passing in the handle to the FFT plan as an argument. This function computes the FFT of the input data and stores the result in the output buffer.
