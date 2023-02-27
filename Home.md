@@ -46,23 +46,20 @@ The fft function in the provided pseudo-code takes an input sequence x of length
 
 If n is equal to 1, the input sequence is already its own DFT, so the function simply returns the input sequence as the output.
 Otherwise, the input sequence x is divided into two sub-sequences: xe, containing the even-indexed elements of x, and xo, containing the odd-indexed elements of x.
+
 The function recursively computes the DFTs of the two sub-sequences using the fft function.
 The function then computes the DFT of the full sequence x by combining the DFTs of the two sub-sequences using a butterfly operation. Specifically, for each index k from 0 to n - 1, the function computes y[k] as the sum of ye[k] and a complex exponential term multiplied by yo[k], where ye and yo are the DFTs of xe and xo, respectively.
+
 Finally, the function returns the computed DFT y.
 The pseudo-code assumes that n is a power of 2, and that the input sequence x consists of integers. However, in practice, the input sequence is typically represented using floating-point numbers, and the algorithm can handle input sequences of arbitrary length (not just powers of 2) by padding the input sequence with zeros to the nearest power of 2.
 
 ## To use the Cooley-Tukey Fast Fourier Transform (FFT) algorithm 
 to analyze and display a dataset, you would typically perform the following steps:
-
-Acquire or generate the dataset that you want to analyze. This could be a signal from a sensor, a time series of measurements, an audio waveform, or any other type of data that can be represented as a sequence of numbers.
-
-Apply a window function to the dataset to reduce spectral leakage. Windowing functions can help to mitigate the effects of "spectral leakage," which occurs when a non-integer number of cycles of a signal are present within a finite time window. The most common window functions used for spectral analysis are the Hamming, Hann, and Blackman windows.
-
-Calculate the FFT of the windowed dataset using the Cooley-Tukey FFT algorithm. This step computes the frequency-domain representation of the dataset, which reveals the spectral content of the signal.
-
-Compute the power spectral density (PSD) of the dataset by taking the squared magnitude of the FFT output. The PSD represents the distribution of power across different frequency bands in the signal.
-
-Plot the PSD using a suitable visualization tool, such as a bar graph or a line graph. The x-axis of the plot should show the frequency bins (in Hz), and the y-axis should show the power spectral density (in dB or linear units).
+- Acquire or generate the dataset that you want to analyze. This could be a signal from a sensor, a time series of measurements, an audio waveform, or any other type of data that can be represented as a sequence of numbers.
+- Apply a window function to the dataset to reduce spectral leakage. Windowing functions can help to mitigate the effects of "spectral leakage," which occurs when a non-integer number of cycles of a signal are present within a finite time window. The most common window functions used for spectral analysis are the Hamming, Hann, and Blackman windows.
+- Calculate the FFT of the windowed dataset using the Cooley-Tukey FFT algorithm. This step computes the frequency-domain representation of the dataset, which reveals the spectral content of the signal.
+- Compute the power spectral density (PSD) of the dataset by taking the squared magnitude of the FFT output. The PSD represents the distribution of power across different frequency bands in the signal.
+- Plot the PSD using a suitable visualization tool, such as a bar graph or a line graph. The x-axis of the plot should show the frequency bins (in Hz), and the y-axis should show the power spectral density (in dB or linear units).
 
 ##  C implementation of the Cooley-Tukey Fast Fourier Transform (FFT) algorithm for computing the DFT of a sequence of complex numbers:
 ```
@@ -109,11 +106,13 @@ int main() {
     return 0;
 }
 ```
+
 In this implementation, we use the standard C library's complex type to represent complex numbers. The fft function takes an input sequence x of length n and computes its DFT, which is returned in the output sequence y. The implementation is very similar to the pseudo-code provided earlier, with a few modifications to account for the use of arrays and complex numbers in C.
 
 In the example usage code, we compute the DFT of a 4-point sequence {1, 2, 3, 4} and print the output sequence. Note that the input sequence could be any complex-valued sequence of length n, and the output sequence will also be complex-valued and of length n.
 
 ## code using integer data and display output as integers
+
 ```
 #include <stdio.h>
 #include <stdlib.h>
@@ -162,6 +161,7 @@ int main() {
     return 0;
 }
 ```
+
 In this implementation, we use integer arithmetic to compute the FFT of a sequence of integer numbers. Note that since we cannot represent complex numbers directly as integers, we use an interleaved format where the even-indexed elements of the y array represent the real parts of the output sequence, and the odd-indexed elements represent the imaginary parts.
 
 To compute the twiddle factors used in the butterfly operation, we use the round function to convert the result of the sin and cos functions to integers. We also use long long arithmetic to avoid overflow in the intermediate calculations.
@@ -169,6 +169,7 @@ To compute the twiddle factors used in the butterfly operation, we use the round
 In the example usage code, we compute the DFT of a 4-point sequence {1, 2, 3, 4} and print the output sequence as integers. Note that the output sequence will also be interleaved and of length 2*n.
 
 ## convert to Microsoft BASIC (e.g., QBASIC or Visual Basic) does not have built-in support for complex numbers or array slicing, so the code needs to be modified to work around these limitations. Here's one possible conversion:
+
 ```
 DEFDBL A-Z
 DECLARE SUB fft (n%, x$(), y$())
@@ -206,25 +207,25 @@ SUB fft (n%, x$(), y$())
 END SUB
 
 
-\\Example usage: compute the FFT of a 4-point sequence of integers
+Example usage: compute the FFT of a 4-point sequence of integers
 DIM x$(3), y$(7)
 x$(0) = "1": x$(1) = "2": x$(2) = "3": x$(3) = "4"
 fft 4, x$(), y$()
 
-\\Print the output sequence as integers
+Print the output sequence as integers
 FOR i% = 0 TO 7
     PRINT VAL(y$(i%))
 NEXT
 ```
+
 Microsoft BASIC (e.g., QBASIC or Visual Basic) does not have built-in support for complex numbers or array slicing, so the code needs to be modified to work around these limitations. Here's one possible conversion:
 
-scss
-Copy code
+```
 DEFDBL A-Z
 DECLARE SUB fft (n%, x$(), y$())
 DIM SHARED twiddle_re(16383), twiddle_im(16383)
 
-\\ Compute the FFT of the input sequence x of length n
+`Compute the FFT of the input sequence x of length n
 SUB fft (n%, x$(), y$())
     IF n% = 1 THEN
         y$(0) = x$(0)
@@ -255,25 +256,26 @@ SUB fft (n%, x$(), y$())
     END IF
 END SUB
 
-\\ Example usage: compute the FFT of a 4-point sequence of integers
+` Example usage: compute the FFT of a 4-point sequence of integers
 DIM x$(3), y$(7)
 x$(0) = "1": x$(1) = "2": x$(2) = "3": x$(3) = "4"
 fft 4, x$(), y$()
 
-\\Print the output sequence as integers
+`Print the output sequence as integers
 FOR i% = 0 TO 7
     PRINT VAL(y$(i%))
 NEXT
+```
 
 Here are the main changes:
 
-#include <stdio.h> and #include <stdlib.h> are removed since they are not needed in Microsoft BASIC.
-#include <math.h> is replaced with DEFDBL A-Z which declares all variables as double-precision floating point. This is necessary because Microsoft BASIC does not have a built-in data type for complex numbers.
-The int data type is replaced with INTEGER, and the long long data type is replaced with a combination of INTEGER and DOUBLE.
-Arrays are represented as strings instead of pointers, and array slicing is simulated using the MOD operator and the VAL function
+- #include <stdio.h> and #include <stdlib.h> are removed since they are not needed in Microsoft BASIC.
+- #include <math.h> is replaced with DEFDBL A-Z which declares all variables as double-precision floating point. This is necessary because Microsoft BASIC does not have a built-in data type for complex numbers.
+- The int data type is replaced with INTEGER, and the long long data type is replaced with a combination of INTEGER and DOUBLE.
+- Arrays are represented as strings instead of pointers, and array slicing is simulated using the MOD operator and the VAL function
 
 ## another conversion to ms basic
-//convert to MS Basic
+
 ```
 10 REM Compute the FFT of the input sequence x of length n 
 20 DEF FNtwiddle(k, n) = COS(-2*PI*k/n)*2^15 
