@@ -205,12 +205,13 @@ SUB fft (n%, x$(), y$())
     END IF
 END SUB
 
-' Example usage: compute the FFT of a 4-point sequence of integers
+
+\\Example usage: compute the FFT of a 4-point sequence of integers
 DIM x$(3), y$(7)
 x$(0) = "1": x$(1) = "2": x$(2) = "3": x$(3) = "4"
 fft 4, x$(), y$()
 
-' Print the output sequence as integers
+\\Print the output sequence as integers
 FOR i% = 0 TO 7
     PRINT VAL(y$(i%))
 NEXT
@@ -223,7 +224,7 @@ DEFDBL A-Z
 DECLARE SUB fft (n%, x$(), y$())
 DIM SHARED twiddle_re(16383), twiddle_im(16383)
 
-' Compute the FFT of the input sequence x of length n
+\\ Compute the FFT of the input sequence x of length n
 SUB fft (n%, x$(), y$())
     IF n% = 1 THEN
         y$(0) = x$(0)
@@ -235,12 +236,12 @@ SUB fft (n%, x$(), y$())
             xo$(i%) = x$(2 * i% + 1)
         NEXT
         
-        ' Recursively compute the DFTs of the sub-sequences
+        \\ Recursively compute the DFTs of the sub-sequences
         DIM ye$(n% \ 2), yo$(n% \ 2)
         fft n% \ 2, xe$(), ye$()
         fft n% \ 2, xo$(), yo$()
         
-        ' Combine the DFTs of the sub-sequences using a butterfly operation
+        \\ Combine the DFTs of the sub-sequences using a butterfly operation
         FOR k% = 0 TO n% - 1
             IF k% < 16384 THEN ' precompute twiddle factors for speed
                 twiddle_re(k%) = INT(COS(-2 * PI * k% / n%) * 32768 + 0.5)
@@ -254,15 +255,16 @@ SUB fft (n%, x$(), y$())
     END IF
 END SUB
 
-' Example usage: compute the FFT of a 4-point sequence of integers
+\\ Example usage: compute the FFT of a 4-point sequence of integers
 DIM x$(3), y$(7)
 x$(0) = "1": x$(1) = "2": x$(2) = "3": x$(3) = "4"
 fft 4, x$(), y$()
 
-' Print the output sequence as integers
+\\Print the output sequence as integers
 FOR i% = 0 TO 7
     PRINT VAL(y$(i%))
 NEXT
+
 Here are the main changes:
 
 #include <stdio.h> and #include <stdlib.h> are removed since they are not needed in Microsoft BASIC.
