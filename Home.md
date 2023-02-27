@@ -21,8 +21,7 @@ function fft(x):
 ```
 Here's a simple pseudo-code for performing the Cooley-Tukey Fast Fourier Transform (FFT) on integer data:
 
-r
-Copy code
+```
 function fft(x):
     n = length(x)
     if n == 1:
