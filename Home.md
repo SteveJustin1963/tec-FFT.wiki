@@ -51,7 +51,122 @@ The function then computes the DFT of the full sequence x by combining the DFTs 
 Finally, the function returns the computed DFT y.
 The pseudo-code assumes that n is a power of 2, and that the input sequence x consists of integers. However, in practice, the input sequence is typically represented using floating-point numbers, and the algorithm can handle input sequences of arbitrary length (not just powers of 2) by padding the input sequence with zeros to the nearest power of 2.
 
+## To use the Cooley-Tukey Fast Fourier Transform (FFT) algorithm 
+to analyze and display a dataset, you would typically perform the following steps:
 
+Acquire or generate the dataset that you want to analyze. This could be a signal from a sensor, a time series of measurements, an audio waveform, or any other type of data that can be represented as a sequence of numbers.
+
+Apply a window function to the dataset to reduce spectral leakage. Windowing functions can help to mitigate the effects of "spectral leakage," which occurs when a non-integer number of cycles of a signal are present within a finite time window. The most common window functions used for spectral analysis are the Hamming, Hann, and Blackman windows.
+
+Calculate the FFT of the windowed dataset using the Cooley-Tukey FFT algorithm. This step computes the frequency-domain representation of the dataset, which reveals the spectral content of the signal.
+
+Compute the power spectral density (PSD) of the dataset by taking the squared magnitude of the FFT output. The PSD represents the distribution of power across different frequency bands in the signal.
+
+Plot the PSD using a suitable visualization tool, such as a bar graph or a line graph. The x-axis of the plot should show the frequency bins (in Hz), and the y-axis should show the power spectral density (in dB or linear units).
+
+##  C implementation of the Cooley-Tukey Fast Fourier Transform (FFT) algorithm for computing the DFT of a sequence of complex numbers:
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+// Compute the FFT of the input sequence x of length n
+void fft(int n, double complex *x, double complex *y) {
+    if (n == 1) {
+        y[0] = x[0];
+    } else {
+        // Divide the input sequence into even and odd sub-sequences
+        double complex xe[n/2], xo[n/2];
+        for (int i = 0; i < n/2; i++) {
+            xe[i] = x[2*i];
+            xo[i] = x[2*i+1];
+        }
+        
+        // Recursively compute the DFTs of the sub-sequences
+        double complex ye[n/2], yo[n/2];
+        fft(n/2, xe, ye);
+        fft(n/2, xo, yo);
+        
+        // Combine the DFTs of the sub-sequences using a butterfly operation
+        for (int k = 0; k < n; k++) {
+            double complex twiddle = cexp(-2*M_PI*I*k/n);
+            y[k] = ye[k%(n/2)] + twiddle*yo[k%(n/2)];
+        }
+    }
+}
+
+int main() {
+    // Example usage: compute the FFT of a 4-point sequence
+    double complex x[] = {1, 2, 3, 4};
+    double complex y[4];
+    fft(4, x, y);
+    
+    // Print the output sequence
+    for (int i = 0; i < 4; i++) {
+        printf("%.2f + %.2fi\n", creal(y[i]), cimag(y[i]));
+    }
+    
+    return 0;
+}
+```
+In this implementation, we use the standard C library's complex type to represent complex numbers. The fft function takes an input sequence x of length n and computes its DFT, which is returned in the output sequence y. The implementation is very similar to the pseudo-code provided earlier, with a few modifications to account for the use of arrays and complex numbers in C.
+
+In the example usage code, we compute the DFT of a 4-point sequence {1, 2, 3, 4} and print the output sequence. Note that the input sequence could be any complex-valued sequence of length n, and the output sequence will also be complex-valued and of length n.
+
+## code using integer data and display output as integers
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+// Compute the FFT of the input sequence x of length n
+void fft(int n, int *x, int *y) {
+    if (n == 1) {
+        y[0] = x[0];
+    } else {
+        // Divide the input sequence into even and odd sub-sequences
+        int xe[n/2], xo[n/2];
+        for (int i = 0; i < n/2; i++) {
+            xe[i] = x[2*i];
+            xo[i] = x[2*i+1];
+        }
+        
+        // Recursively compute the DFTs of the sub-sequences
+        int ye[n/2], yo[n/2];
+        fft(n/2, xe, ye);
+        fft(n/2, xo, yo);
+        
+        // Combine the DFTs of the sub-sequences using a butterfly operation
+        for (int k = 0; k < n; k++) {
+            int twiddle_re = (int) round(cos(-2*M_PI*k/n)*(1 << 15));
+            int twiddle_im = (int) round(sin(-2*M_PI*k/n)*(1 << 15));
+            int ye_k = ye[k%(n/2)];
+            int yo_k = yo[k%(n/2)];
+            y[2*k] = ye_k + ((long long)twiddle_re*yo_k - (long long)twiddle_im*y[2*k+1])/(1 << 15);
+            y[2*k+1] = yo_k + ((long long)twiddle_re*y[2*k+1] + (long long)twiddle_im*ye_k)/(1 << 15);
+        }
+    }
+}
+
+int main() {
+    // Example usage: compute the FFT of a 4-point sequence of integers
+    int x[] = {1, 2, 3, 4};
+    int y[8];
+    fft(4, x, y);
+    
+    // Print the output sequence as integers
+    for (int i = 0; i < 8; i++) {
+        printf("%d\n", y[i]);
+    }
+    
+    return 0;
+}
+```
+In this implementation, we use integer arithmetic to compute the FFT of a sequence of integer numbers. Note that since we cannot represent complex numbers directly as integers, we use an interleaved format where the even-indexed elements of the y array represent the real parts of the output sequence, and the odd-indexed elements represent the imaginary parts.
+
+To compute the twiddle factors used in the butterfly operation, we use the round function to convert the result of the sin and cos functions to integers. We also use long long arithmetic to avoid overflow in the intermediate calculations.
+
+In the example usage code, we compute the DFT of a 4-point sequence {1, 2, 3, 4} and print the output sequence as integers. Note that the output sequence will also be interleaved and of length 2*n.
 
 
 
