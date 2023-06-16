@@ -97,9 +97,7 @@ int main() {
     return 0;
 }
 ```
-In this C implementation, the standard complex type is used to represent complex numbers. The fft function receives an input sequence x of length n and calculates its D
-
-FT, storing the result in the output sequence y. The procedure mirrors the pseudo-code previously given, with some adaptations to accommodate the use of arrays and complex numbers in C.
+In this C implementation, the standard complex type is used to represent complex numbers. The fft function receives an input sequence x of length n and calculates its DFT, storing the result in the output sequence y. The procedure mirrors the pseudo-code previously given, with some adaptations to accommodate the use of arrays and complex numbers in C.
 
 In the illustrative example, the DFT of a 4-point sequence {1, 2, 3, 4} is calculated, and the resultant sequence is printed. It should be noted that the input sequence can comprise any complex-valued sequence of length n. The output sequence will also be complex-valued and of the same length.
 
