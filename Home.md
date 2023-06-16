@@ -7,19 +7,21 @@ function fft(x):
     if n == 1:
         return x
     else:
-        xe = [x[2i] for i in range(n/2)]
-        xo = [x[2i + 1] for i in range(n/2)]
+        xe = [x[2*i] for i in range(n//2)]  # using integer division
+        xo = [x[2*i + 1] for i in range(n//2)]  # using integer division
         ye = fft(xe)
         yo = fft(xo)
         y = [0 for i in range(n)]
-        for k in range(n/2):
+        for k in range(n//2):  # using integer division
             t = ye[k]
-            y[k] = t + exp(-2*pi*k/n)*yo[k]
-            y[k + n/2] = t - exp(-2*pi*k/n)*yo[k]
+            e = exp(-2*pi*i*k/n)  # complex exponential
+            y[k] = t + e*yo[k]
+            y[k + n//2] = t - e*yo[k]  # using integer division
         return y
 
-```
-Here's a simple pseudo-code for performing the Cooley-Tukey Fast Fourier Transform (FFT) on integer data:
+
+
+pseudo-code - Cooley-Tukey Fast (FFT) on integer data:
 
 ```
 function fft(x):
@@ -38,20 +40,26 @@ function fft(x):
             y[k + n/2] = t - exp(-2*pi*k/n)*yo[k]
         return y
 ```
-Note that this implementation assumes that n is a power of 2, and that the input x is an array of integers. The output y will also be an array of integers. Additionally, exp denotes the complex exponential function.
+The Fast Fourier Transform (FFT) algorithm is a method for efficiently computing the Discrete Fourier Transform (DFT) of a sequence. The DFT transforms a sequence of N complex numbers {x[n]} into another sequence of N complex numbers {X[k]}. FFT is a way to compute the same result more quickly, achieving its efficiency by a clever recursive divide-and-conquer approach.
 
-The provided pseudo-code implements the Cooley-Tukey Fast Fourier Transform (FFT) algorithm, which is a widely used algorithm for efficiently computing the discrete Fourier transform (DFT) of a sequence of complex numbers. The algorithm works by recursively dividing the input sequence into smaller sub-sequences and computing the DFT of each sub-sequence using a butterfly operation that combines the results of two smaller DFTs.
+The pseudo-code you provided is implementing the Cooley-Tukey FFT algorithm, which is the most common FFT algorithm.
 
-The fft function in the provided pseudo-code takes an input sequence x of length n and returns the DFT of x, which is another sequence y of the same length. The algorithm works as follows:
+Here's a step-by-step explanation of the pseudo-code:
 
-If n is equal to 1, the input sequence is already its own DFT, so the function simply returns the input sequence as the output.
-Otherwise, the input sequence x is divided into two sub-sequences: xe, containing the even-indexed elements of x, and xo, containing the odd-indexed elements of x.
+1. **Input**: The function `fft(x)` takes a list `x` of N complex numbers.
 
-The function recursively computes the DFTs of the two sub-sequences using the fft function.
-The function then computes the DFT of the full sequence x by combining the DFTs of the two sub-sequences using a butterfly operation. Specifically, for each index k from 0 to n - 1, the function computes y[k] as the sum of ye[k] and a complex exponential term multiplied by yo[k], where ye and yo are the DFTs of xe and xo, respectively.
+2. **Base Case**: If the length of `x` is 1, it simply returns `x`, because the Fourier Transform of a single value is the value itself.
 
-Finally, the function returns the computed DFT y.
-The pseudo-code assumes that n is a power of 2, and that the input sequence x consists of integers. However, in practice, the input sequence is typically represented using floating-point numbers, and the algorithm can handle input sequences of arbitrary length (not just powers of 2) by padding the input sequence with zeros to the nearest power of 2.
+3. **Splitting the input**: If `x` has more than one element, it splits `x` into two lists: `xe` and `xo`. `xe` contains the even-indexed elements of `x`, and `xo` contains the odd-indexed elements of `x`. This is the "divide" part of the divide-and-conquer approach.
+
+4. **Recursive Call**: It then recursively computes the Fourier Transform of `xe` and `xo`, resulting in `ye` and `yo` respectively.
+
+5. **Combining**: Next, it creates an empty list `y` of length `n` for the final result. It then populates `y` by combining `ye` and `yo` in a specific way, using the so-called "butterfly" operations. For each index `k`, it calculates a common factor `t` and a complex exponential factor `e`. It then adds and subtracts `e` times `yo[k]` from `t` to create two new points `y[k]` and `y[k + n//2]`.
+
+6. **Output**: The populated list `y` is the Fast Fourier Transform of `x`, and it is returned as the result.
+
+In essence, this recursive approach significantly reduces the computational complexity of calculating the Discrete Fourier Transform from O(N^2) to O(N log N), where N is the size of the data.
+
 
 ## To use the Cooley-Tukey Fast Fourier Transform (FFT) algorithm 
 to analyze and display a dataset, you would typically perform the following steps:
