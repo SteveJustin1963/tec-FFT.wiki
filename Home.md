@@ -41,19 +41,22 @@ Here's a step-by-step explanation of the pseudo-code:
 In essence, this recursive approach significantly reduces the computational complexity of calculating the Discrete Fourier Transform from O(N^2) to O(N log N), where N is the size of the data.
 
 
-## To use the Cooley-Tukey Fast Fourier Transform (FFT) algorithm 
-to analyze and display a dataset, you would typically perform the following steps:
-- Acquire or generate the dataset that you want to analyze. This could be a signal from a sensor, a time series of measurements, an audio waveform, or any other type of data that can be represented as a sequence of numbers.
-- Apply a window function to the dataset to reduce spectral leakage. Windowing functions can help to mitigate the effects of "spectral leakage," which occurs when a non-integer number of cycles of a signal are present within a finite time window. The most common window functions used for spectral analysis are the Hamming, Hann, and Blackman windows.
-- Calculate the FFT of the windowed dataset using the Cooley-Tukey FFT algorithm. This step computes the frequency-domain representation of the dataset, which reveals the spectral content of the signal.
-- Compute the power spectral density (PSD) of the dataset by taking the squared magnitude of the FFT output. The PSD represents the distribution of power across different frequency bands in the signal.
-- Plot the PSD using a suitable visualization tool, such as a bar graph or a line graph. The x-axis of the plot should show the frequency bins (in Hz), and the y-axis should show the power spectral density (in dB or linear units).
 
-##  C implementation of the Cooley-Tukey Fast Fourier Transform (FFT) algorithm for computing the DFT of a sequence of complex numbers:
-```
+## Utilizing the Cooley-Tukey Fast Fourier Transform (FFT) Algorithm 
+To employ the Cooley-Tukey Fast Fourier Transform (FFT) algorithm for analyzing and visualizing a dataset, the following steps should be executed:
+- Procure or formulate the dataset for analysis. This dataset could originate from different sources such as sensor signals, time series measurements, audio waveforms, or any other data that can be represented as a sequence of numbers.
+- Implement a window function to the dataset. This helps to diminish spectral leakage, which occurs when a non-integer number of signal cycles exists within a finite time frame. The most frequently utilized window functions for spectral analysis include Hamming, Hann, and Blackman windows.
+- Compute the FFT of the windowed dataset using the Cooley-Tukey FFT algorithm. This process calculates the frequency-domain representation of the dataset, revealing the spectral contents of the signal.
+- Determine the Power Spectral Density (PSD) of the dataset by computing the squared magnitude of the FFT output. The PSD provides the power distribution across different frequency bands within the signal.
+- Visualize the PSD using an appropriate graphical representation like a bar graph or line graph. The frequency bins (in Hz) should be displayed on the x-axis, while the y-axis should display the power spectral density (in dB or linear units).
+
+## C Implementation of the Cooley-Tukey Fast Fourier Transform (FFT) Algorithm 
+This algorithm computes the DFT of a sequence of complex numbers:
+```C
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <complex.h>
 
 // Compute the FFT of the input sequence x of length n
 void fft(int n, double complex *x, double complex *y) {
@@ -74,8 +77,8 @@ void fft(int n, double complex *x, double complex *y) {
         
         // Combine the DFTs of the sub-sequences using a butterfly operation
         for (int k = 0; k < n; k++) {
-            double complex twiddle = cexp(-2*M_PI*I*k/n);
-            y[k] = ye[k%(n/2)] + twiddle*yo[k%(n/2)];
+            double complex twiddle = cexp(-2.0 * I * M_PI * k / n);
+            y[k] = ye[k % (n/2)] + twiddle * yo[k % (n/2)];
         }
     }
 }
@@ -94,11 +97,11 @@ int main() {
     return 0;
 }
 ```
+In this C implementation, the standard complex type is used to represent complex numbers. The fft function receives an input sequence x of length n and calculates its D
 
-In this implementation, we use the standard C library's complex type to represent complex numbers. The fft function takes an input sequence x of length n and computes its DFT, which is returned in the output sequence y. The implementation is very similar to the pseudo-code provided earlier, with a few modifications to account for the use of arrays and complex numbers in C.
+FT, storing the result in the output sequence y. The procedure mirrors the pseudo-code previously given, with some adaptations to accommodate the use of arrays and complex numbers in C.
 
-In the example usage code, we compute the DFT of a 4-point sequence {1, 2, 3, 4} and print the output sequence. Note that the input sequence could be any complex-valued sequence of length n, and the output sequence will also be complex-valued and of length n.
-
+In the illustrative example, the DFT of a 4-point sequence {1, 2, 3, 4} is calculated, and the resultant sequence is printed. It should be noted that the input sequence can comprise any complex-valued sequence of length n. The output sequence will also be complex-valued and of the same length.
 ## code using integer data and display output as integers
 
 ```
