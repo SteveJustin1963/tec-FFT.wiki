@@ -102,9 +102,12 @@ In this C implementation, the standard complex type is used to represent complex
 FT, storing the result in the output sequence y. The procedure mirrors the pseudo-code previously given, with some adaptations to accommodate the use of arrays and complex numbers in C.
 
 In the illustrative example, the DFT of a 4-point sequence {1, 2, 3, 4} is calculated, and the resultant sequence is printed. It should be noted that the input sequence can comprise any complex-valued sequence of length n. The output sequence will also be complex-valued and of the same length.
+
+
+
 ## code using integer data and display output as integers
 
-```
+```c
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -115,26 +118,33 @@ void fft(int n, int *x, int *y) {
         y[0] = x[0];
     } else {
         // Divide the input sequence into even and odd sub-sequences
-        int xe[n/2], xo[n/2];
+        int *xe = malloc(sizeof(int) * (n/2));
+        int *xo = malloc(sizeof(int) * (n/2));
         for (int i = 0; i < n/2; i++) {
             xe[i] = x[2*i];
             xo[i] = x[2*i+1];
         }
         
         // Recursively compute the DFTs of the sub-sequences
-        int ye[n/2], yo[n/2];
+        int *ye = malloc(sizeof(int) * (n/2));
+        int *yo = malloc(sizeof(int) * (n/2));
         fft(n/2, xe, ye);
         fft(n/2, xo, yo);
         
         // Combine the DFTs of the sub-sequences using a butterfly operation
         for (int k = 0; k < n; k++) {
-            int twiddle_re = (int) round(cos(-2*M_PI*k/n)*(1 << 15));
-            int twiddle_im = (int) round(sin(-2*M_PI*k/n)*(1 << 15));
+            int twiddle_re = (int) round(cos(-2*M_PI*k/n) * (1 << 15));
+            int twiddle_im = (int) round(sin(-2*M_PI*k/n) * (1 << 15));
             int ye_k = ye[k%(n/2)];
             int yo_k = yo[k%(n/2)];
-            y[2*k] = ye_k + ((long long)twiddle_re*yo_k - (long long)twiddle_im*y[2*k+1])/(1 << 15);
-            y[2*k+1] = yo_k + ((long long)twiddle_re*y[2*k+1] + (long long)twiddle_im*ye_k)/(1 << 15);
+            y[2*k] = ye_k + ((int64_t)twiddle_re*yo_k - (int64_t)twiddle_im*y[2*k+1]) / (1 << 15);
+            y[2*k+1] = yo_k + ((int64_t)twiddle_re*y[2*k+1] + (int64_t)twiddle_im*ye_k) / (1 << 15);
         }
+
+        free(xe);
+        free(xo);
+        free(ye);
+        free(yo);
     }
 }
 
@@ -153,163 +163,9 @@ int main() {
 }
 ```
 
-In this implementation, we use integer arithmetic to compute the FFT of a sequence of integer numbers. Note that since we cannot represent complex numbers directly as integers, we use an interleaved format where the even-indexed elements of the y array represent the real parts of the output sequence, and the odd-indexed elements represent the imaginary parts.
 
-To compute the twiddle factors used in the butterfly operation, we use the round function to convert the result of the sin and cos functions to integers. We also use long long arithmetic to avoid overflow in the intermediate calculations.
+22222222222222222222222222222
 
-In the example usage code, we compute the DFT of a 4-point sequence {1, 2, 3, 4} and print the output sequence as integers. Note that the output sequence will also be interleaved and of length 2*n.
-
-## convert to Microsoft BASIC 
-does not have built-in support for complex numbers or array slicing, so the code needs to be modified to work around these limitations. Here's one possible conversion:
-
-```
-DEFDBL A-Z
-DECLARE SUB fft (n%, x$(), y$())
-DIM SHARED twiddle_re(16383), twiddle_im(16383)
-
-' Compute the FFT of the input sequence x of length n
-SUB fft (n%, x$(), y$())
-    IF n% = 1 THEN
-        y$(0) = x$(0)
-    ELSE
-        ' Divide the input sequence into even and odd sub-sequences
-        DIM xe$(n% \ 2), xo$(n% \ 2)
-        FOR i% = 0 TO n% \ 2 - 1
-            xe$(i%) = x$(2 * i%)
-            xo$(i%) = x$(2 * i% + 1)
-        NEXT
-        
-        ' Recursively compute the DFTs of the sub-sequences
-        DIM ye$(n% \ 2), yo$(n% \ 2)
-        fft n% \ 2, xe$(), ye$()
-        fft n% \ 2, xo$(), yo$()
-        
-        ' Combine the DFTs of the sub-sequences using a butterfly operation
-        FOR k% = 0 TO n% - 1
-            IF k% < 16384 THEN ' precompute twiddle factors for speed
-                twiddle_re(k%) = INT(COS(-2 * PI * k% / n%) * 32768 + 0.5)
-                twiddle_im(k%) = INT(SIN(-2 * PI * k% / n%) * 32768 + 0.5)
-            END IF
-            ye_k% = VAL(ye$(k% MOD (n% \ 2)))
-            yo_k% = VAL(yo$(k% MOD (n% \ 2)))
-            y$(2 * k%) = STR$(ye_k% + (twiddle_re(k%) * yo_k% - twiddle_im(k%) * VAL(y$(2 * k% + 1))) \ 32768)
-            y$(2 * k% + 1) = STR$(yo_k% + (twiddle_re(k%) * VAL(y$(2 * k% + 1)) + twiddle_im(k%) * ye_k%) \ 32768)
-        NEXT
-    END IF
-END SUB
-
-
-Example usage: compute the FFT of a 4-point sequence of integers
-DIM x$(3), y$(7)
-x$(0) = "1": x$(1) = "2": x$(2) = "3": x$(3) = "4"
-fft 4, x$(), y$()
-
-Print the output sequence as integers
-FOR i% = 0 TO 7
-    PRINT VAL(y$(i%))
-NEXT
-```
-
-Microsoft BASIC (e.g., QBASIC or Visual Basic) does not have built-in support for complex numbers or array slicing, so the code needs to be modified to work around these limitations. Here's one possible conversion:
-
-```
-DEFDBL A-Z
-DECLARE SUB fft (n%, x$(), y$())
-DIM SHARED twiddle_re(16383), twiddle_im(16383)
-
-`Compute the FFT of the input sequence x of length n
-SUB fft (n%, x$(), y$())
-    IF n% = 1 THEN
-        y$(0) = x$(0)
-    ELSE
-        ' Divide the input sequence into even and odd sub-sequences
-        DIM xe$(n% \ 2), xo$(n% \ 2)
-        FOR i% = 0 TO n% \ 2 - 1
-            xe$(i%) = x$(2 * i%)
-            xo$(i%) = x$(2 * i% + 1)
-        NEXT
-        
-        \\ Recursively compute the DFTs of the sub-sequences
-        DIM ye$(n% \ 2), yo$(n% \ 2)
-        fft n% \ 2, xe$(), ye$()
-        fft n% \ 2, xo$(), yo$()
-        
-        \\ Combine the DFTs of the sub-sequences using a butterfly operation
-        FOR k% = 0 TO n% - 1
-            IF k% < 16384 THEN ' precompute twiddle factors for speed
-                twiddle_re(k%) = INT(COS(-2 * PI * k% / n%) * 32768 + 0.5)
-                twiddle_im(k%) = INT(SIN(-2 * PI * k% / n%) * 32768 + 0.5)
-            END IF
-            ye_k% = VAL(ye$(k% MOD (n% \ 2)))
-            yo_k% = VAL(yo$(k% MOD (n% \ 2)))
-            y$(2 * k%) = STR$(ye_k% + (twiddle_re(k%) * yo_k% - twiddle_im(k%) * VAL(y$(2 * k% + 1))) \ 32768)
-            y$(2 * k% + 1) = STR$(yo_k% + (twiddle_re(k%) * VAL(y$(2 * k% + 1)) + twiddle_im(k%) * ye_k%) \ 32768)
-        NEXT
-    END IF
-END SUB
-
-` Example usage: compute the FFT of a 4-point sequence of integers
-DIM x$(3), y$(7)
-x$(0) = "1": x$(1) = "2": x$(2) = "3": x$(3) = "4"
-fft 4, x$(), y$()
-
-`Print the output sequence as integers
-FOR i% = 0 TO 7
-    PRINT VAL(y$(i%))
-NEXT
-```
-
-Here are the main changes:
-
-- #include <stdio.h> and #include <stdlib.h> are removed since they are not needed in Microsoft BASIC.
-- #include <math.h> is replaced with DEFDBL A-Z which declares all variables as double-precision floating point. This is necessary because Microsoft BASIC does not have a built-in data type for complex numbers.
-- The int data type is replaced with INTEGER, and the long long data type is replaced with a combination of INTEGER and DOUBLE.
-- Arrays are represented as strings instead of pointers, and array slicing is simulated using the MOD operator and the VAL function
-
-## another conversion to ms basic
-
-```
-10 REM Compute the FFT of the input sequence x of length n 
-20 DEF FNtwiddle(k, n) = COS(-2*PI*k/n)*2^15 
-30 DEF FNtwiddle2(k, n) = SIN(-2*PI*k/n)*2^15 
-40 DEF FNFFT(n, x()) 
-50 IF n = 1 THEN 
-60    y(0) = x(0) 
-70 ELSE 
-80    DIM xe(n/2), xo(n/2) 
-90    FOR i = 0 TO n/2 
-100        xe(i) = x(2*i) 
-110        xo(i) = x(2*i+1) 
-120    NEXT i 
-130    DIM ye(n/2), yo(n/2) 
-140    CALL FNFFT(n/2, xe()) 
-150    CALL FNFFT(n/2, xo()) 
-160    FOR k = 0 TO n 
-170        twiddle_re = FNtwiddle(k, n) 
-180        twiddle_im = FNtwiddle2(k, n) 
-190        ye_k = ye(k MOD (n/2)) 
-200        yo_k = yo(k MOD (n/2)) 
-210        y(2*k) = ye_k + (twiddle_re*yo_k - twiddle_im*y(2*k+1))/2^15 
-220        y(2*k+1) = yo_k + (twiddle_re*y(2*k+1) + twiddle_im*ye_k)/2^15 
-230    NEXT k 
-240 END IF 
-250 RETURN 
-260 END DEF 
-270 
-280 REM Example usage: compute the FFT of a 4-point sequence of integers 
-290 DIM x(3) 
-300 x(0) = 1 
-310 x(1) = 2 
-320 x(2) = 3 
-330 x(3) = 4 
-340 DIM y(7) 
-350 CALL FNFFT(4, x()) 
-360 
-370 REM Print the output sequence as integers 
-380 FOR i = 0 TO 7 
-390    PRINT y(i) 
-400 NEXT i
-```
 
 ## A complex number 
 is a number that can be expressed in the form a + bi, where a and b are real numbers and i is the imaginary unit, which satisfies the equation i^2 = -1. The imaginary part of a complex number is the part of the number that involves the imaginary unit, i. So if a complex number is expressed as a + bi, the imaginary part is bi.
