@@ -19,26 +19,6 @@ function fft(x):
             y[k + n//2] = t - e*yo[k]  # using integer division
         return y
 
-
-
-pseudo-code - Cooley-Tukey Fast (FFT) on integer data:
-
-```
-function fft(x):
-    n = length(x)
-    if n == 1:
-        return x
-    else:
-        xe = [x[2i] for i in range(n/2)]
-        xo = [x[2i + 1] for i in range(n/2)]
-        ye = fft(xe)
-        yo = fft(xo)
-        y = [0 for i in range(n)]
-        for k in range(n/2):
-            t = ye[k]
-            y[k] = t + exp(-2*pi*k/n)*yo[k]
-            y[k + n/2] = t - exp(-2*pi*k/n)*yo[k]
-        return y
 ```
 The Fast Fourier Transform (FFT) algorithm is a method for efficiently computing the Discrete Fourier Transform (DFT) of a sequence. The DFT transforms a sequence of N complex numbers {x[n]} into another sequence of N complex numbers {X[k]}. FFT is a way to compute the same result more quickly, achieving its efficiency by a clever recursive divide-and-conquer approach.
 
